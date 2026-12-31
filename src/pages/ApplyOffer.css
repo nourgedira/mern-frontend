@@ -1,0 +1,80 @@
+
+.apply-page {
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: #f4f6fb;
+}
+
+.apply-card {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 35px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.apply-card h1 {
+  margin-bottom: 10px;
+  color: #172554;
+}
+
+.apply-description {
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 22px;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #334155;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.form-group small {
+  color: #15803d;
+}
+
+.apply-card button {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.apply-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.apply-card button.cancel-button {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.apply-error {
+  padding: 12px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  color: #b91c1c;
+  background: #fee2e2;
+}

@@ -1,0 +1,71 @@
+.edit-offer-page {
+  --p: #6254d9;
+  --p-fonce: #4a3db8;
+  --p-pale: #f3f1ff;
+  --p-bord: #ddd9fa;
+  --texte: #1a2138;
+  --gris: #64748b;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 28px 22px 48px;
+  color: var(--texte);
+}
+.edit-offer-page *, .edit-offer-page *::before, .edit-offer-page *::after { box-sizing: border-box; }
+.edit-offer-page h1, .edit-offer-page h2, .edit-offer-page p { margin: 0; }
+.edit-offer-page button { font: inherit; font-weight: 700; cursor: pointer; }
+.edit-offer-page button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* En-tête */
+.edit-back-btn { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 16px; padding: 0; border: none; background: none; color: var(--p); }
+.edit-heading { display: flex; align-items: center; gap: 18px; padding: 28px 32px; border-radius: 22px; color: #fff; background: linear-gradient(135deg, #4a3db8, #6254d9 60%, #8b7ff0); box-shadow: 0 12px 30px rgba(98, 84, 217, 0.25); }
+.edit-heading-icon { display: grid; place-items: center; flex-shrink: 0; width: 58px; height: 58px; border-radius: 17px; background: #fff; color: var(--p); }
+.edit-heading h1 { font-size: 28px; }
+.edit-heading p { margin-top: 5px; opacity: 0.9; }
+
+/* Sections */
+.edit-offer-form { display: flex; flex-direction: column; gap: 20px; margin-top: 22px; }
+.edit-section { padding: 28px; border: 1.5px solid var(--p-bord); border-radius: 20px; background: #fff; box-shadow: 0 6px 20px rgba(98, 84, 217, 0.07); }
+.edit-section-title { display: flex; align-items: center; gap: 13px; margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px solid #eeecfc; }
+.edit-section-icon { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; border-radius: 13px; background: var(--p-pale); color: var(--p); }
+.edit-section-title h2 { font-size: 18px; }
+.edit-section-title p { font-size: 13px; color: var(--gris); }
+
+/* Champs */
+.edit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.full-width { grid-column: 1 / -1; }
+.edit-field label { display: block; margin-bottom: 7px; font-size: 13px; font-weight: 700; }
+.edit-field label span { color: #dc2626; }
+.edit-field small { display: block; margin-top: 7px; color: var(--gris); }
+.edit-input-wrapper { position: relative; }
+.edit-input-wrapper svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--p); pointer-events: none; }
+.edit-field input, .edit-field textarea { width: 100%; border: 1.5px solid var(--p-bord); border-radius: 12px; background: #fbfaff; color: var(--texte); font: inherit; font-size: 14px; transition: border-color .2s, box-shadow .2s; }
+.edit-field input { height: 48px; padding: 0 14px 0 44px; }
+.edit-field textarea { padding: 14px; line-height: 1.6; resize: vertical; }
+.edit-field input:focus, .edit-field textarea:focus { outline: none; border-color: var(--p); background: #fff; box-shadow: 0 0 0 4px rgba(98, 84, 217, 0.13); }
+
+/* Messages */
+.edit-alert { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border: 1px solid; border-radius: 13px; font-weight: 600; }
+.edit-alert-error { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+.edit-alert-success { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
+
+/* Actions */
+.edit-form-actions { display: flex; justify-content: flex-end; gap: 12px; }
+.edit-cancel-btn, .edit-save-btn, .edit-error-page button { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 22px; border-radius: 12px; }
+.edit-cancel-btn { border: 1.5px solid var(--p-bord); background: #fff; color: var(--texte); }
+.edit-save-btn { border: none; background: #6254d9; color: #fff; box-shadow: 0 8px 18px rgba(98, 84, 217, 0.3); }
+.edit-save-btn:hover:not(:disabled) { background: var(--p-fonce); }
+
+/* Chargement et erreur */
+.edit-loading, .edit-error-page { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 60vh; color: #64748b; text-align: center; }
+.edit-error-page > svg, .edit-loading svg { color: #6254d9; }
+.edit-error-page button { border: none; background: #6254d9; color: #fff; cursor: pointer; }
+.edit-spinner { animation: edit-spin .9s linear infinite; }
+.edit-save-btn .edit-spinner { color: #fff; }
+@keyframes edit-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 640px) {
+  .edit-grid { grid-template-columns: 1fr; }
+  .edit-section { padding: 20px; }
+  .edit-heading { padding: 22px; }
+  .edit-form-actions { flex-direction: column-reverse; }
+}

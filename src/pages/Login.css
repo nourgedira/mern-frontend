@@ -1,0 +1,62 @@
+.login-page { --p: #2f7ad1; --p2: #1a4f96; --pale: #eaf2fe; --bord: #dbe6f5; --texte: #172b4d; --gris: #64748b;
+  min-height: 100vh; display: grid; place-items: center; padding: 28px 16px; background: #f0f4fd; color: var(--texte); }
+.login-page *, .login-page *::before, .login-page *::after { box-sizing: border-box; }
+.login-circle, .login-heading-icon { display: none; }
+
+/* Carte en deux panneaux */
+.login-card { display: grid; grid-template-columns: 42% 58%; grid-template-rows: auto 1fr auto; align-content: start;
+  width: 100%; max-width: 920px; overflow: hidden; border-radius: 24px;
+  background: linear-gradient(90deg, var(--p) 42%, #fff 42%); box-shadow: 0 18px 45px rgba(47, 122, 209, .18); }
+
+/* Panneau violet */
+.login-logo, .login-heading, .login-footer { grid-column: 1; padding: 0 34px; color: #fff; }
+.login-logo { grid-row: 1; display: flex; align-items: center; gap: 12px; padding-top: 34px; font-size: 21px; font-weight: 800; }
+.login-logo-icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: #fff; color: var(--p); }
+.login-heading { grid-row: 2; align-self: center; }
+.login-heading h1 { margin: 0 0 12px; font-size: 31px; line-height: 1.25; }
+.login-heading p { margin: 0; line-height: 1.7; opacity: .9; }
+.login-footer { grid-row: 3; padding-bottom: 26px; font-size: 12px; opacity: .8; }
+
+/* Formulaire */
+.login-error { grid-column: 2; grid-row: 1; align-self: end; margin: 24px 36px 0; padding: 11px 14px; border: 1px solid #fecaca; border-radius: 12px; background: #fef2f2; color: #b91c1c; font-size: 14px; }
+.login-card form { grid-column: 2; grid-row: 2; min-width: 0; padding: 4px 36px 0; }
+.login-field { margin-bottom: 17px; }
+.login-field > label { display: block; margin-bottom: 7px; font-size: 13px; font-weight: 700; }
+.login-input { display: flex; align-items: center; gap: 10px; padding: 0 14px; border: 1.5px solid var(--bord); border-radius: 12px; color: var(--p); }
+.login-input:focus-within { border-color: var(--p); box-shadow: 0 0 0 4px var(--pale); }
+.login-input > svg { flex-shrink: 0; }
+.login-input input { flex: 1; min-width: 0; height: 46px; border: 0; outline: 0; background: transparent; color: var(--texte); font: inherit; }
+.login-password-toggle { display: flex; padding: 4px; border: 0; background: none; color: var(--gris); cursor: pointer; }
+
+
+.login-submit { display: flex; justify-content: center; align-items: center; gap: 8px; width: 100%; height: 49px; border: 0; border-radius: 12px; background: var(--p); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.login-submit:hover { background: var(--p2); }
+.login-submit:disabled { opacity: .65; cursor: wait; }
+.login-register { grid-column: 2; grid-row: 3; padding: 18px 36px 28px; text-align: center; font-size: 14px; color: var(--gris); }
+.login-register a { color: var(--p); font-weight: 700; text-decoration: none; }
+.login-page button:focus-visible, .login-page a:focus-visible { outline: 3px solid #438fe4; outline-offset: 2px; }
+
+@media (max-width: 720px) {
+  .login-card { display: block; max-width: 460px; background: #fff; }
+  .login-logo { padding: 18px 22px; background: var(--p); }
+  .login-heading { padding: 0 22px 24px; background: var(--p); }
+  .login-heading h1 { font-size: 24px; }
+  .login-error { margin: 18px 22px 0; }
+  .login-card form { padding: 22px 22px 0; }
+  .login-register { padding: 18px 22px 8px; }
+  .login-footer { padding: 0 22px 20px; color: var(--gris); text-align: center; }
+}
+
+/* Dégradés bleus comme la page de connexion */
+.login-card { background: linear-gradient(90deg, transparent 42%, #fff 42%), linear-gradient(150deg, #1a4f96, #2f7ad1 30%, #438fe4 60%); }
+.login-submit { background: linear-gradient(100deg, #1a4f96, #3782d6 55%, #438fe4); }
+.login-submit:hover { background: #1a4f96; }
+@media (max-width: 720px) {
+  .login-card { background: #fff; }
+  .login-logo, .login-heading { background: #2464b0; }
+}
+
+.login-security { display: flex; align-items: center; gap: 8px; margin: 2px 0 18px; font-size: 13px; color: var(--gris); }
+.login-security svg { flex-shrink: 0; color: #15956f; }
+.login-register a { margin-left: 5px; }
+.login-card { min-height: 540px; }

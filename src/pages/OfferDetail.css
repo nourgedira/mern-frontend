@@ -1,0 +1,52 @@
+.offre { --p: #6254d9; --p2: #4a3db8; --pale: #f3f1ff; --bord: #ddd9fa; --texte: #1a2138; --gris: #64748b;
+  container-type: inline-size; width: 100%; min-width: 0; padding: 26px clamp(16px, 3vw, 36px) 48px; color: var(--texte); }
+.offre *, .offre *::before, .offre *::after { box-sizing: border-box; }
+.offre h1, .offre h2, .offre p, .offre dl, .offre dd { margin: 0; }
+.offre :focus-visible { outline: 3px solid #8b7ff0; outline-offset: 2px; }
+.offre-retour { display: inline-block; margin-bottom: 16px; color: var(--p); font-weight: 700; text-decoration: none; }
+
+/* En-tête violet, comme l'élément actif de la sidebar */
+.offre-entete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; margin-bottom: 18px;
+  padding: 28px 30px; border-radius: 18px; background: var(--p); color: #fff; box-shadow: 0 10px 24px rgba(98, 84, 217, .25); }
+.offre-entete > div:first-child { min-width: 0; }
+.offre h1 { font-size: 30px; line-height: 1.25; overflow-wrap: anywhere; }
+.offre-entete p { margin-top: 6px; opacity: .88; }
+
+.offre-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.offre .btn { padding: 11px 20px; border: 1.5px solid var(--bord); border-radius: 12px; background: #fff; color: var(--texte); font: inherit; font-weight: 700; cursor: pointer; }
+.offre .btn-plein { color: var(--p); border-color: #fff; }
+.offre .btn-plein:hover { background: var(--pale); }
+.offre .btn-danger { color: #dc2626; border-color: #fecaca; }
+.offre .btn-danger:hover { background: #fef2f2; }
+.offre .btn:disabled { opacity: .6; cursor: not-allowed; }
+
+.offre-corps { display: flex; flex-direction: column; gap: 18px; }
+.offre-fiche, .offre main { min-width: 0; padding: 22px; background: #fff; border: 1.5px solid var(--bord); border-radius: 18px; }
+
+/* Informations */
+.offre-fiche { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.offre-fiche > div { min-width: 0; padding: 14px 16px; border-radius: 12px; background: var(--pale); }
+.offre dt { margin-bottom: 5px; color: var(--p); font-size: 12px; font-weight: 700; }
+.offre dd { font-weight: 700; overflow-wrap: anywhere; }
+
+/* Description et compétences */
+.offre main h2 { margin-bottom: 12px; padding-left: 12px; border-left: 4px solid var(--p); font-size: 19px; line-height: 1.3; }
+.offre main h2:not(:first-child) { margin-top: 30px; }
+.offre-description { max-width: 80ch; color: #475569; line-height: 1.75; white-space: pre-line; overflow-wrap: anywhere; }
+.offre ul { display: flex; flex-wrap: wrap; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.offre li { padding: 7px 14px; border: 1px solid var(--bord); border-radius: 10px; background: var(--pale); color: var(--p2); font-weight: 700; font-size: 14px; }
+
+/* États, erreur, modale */
+.offre-etat { min-height: 60vh; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; text-align: center; color: var(--gris); }
+.offre-etat a { color: var(--p); }
+.offre-erreur { position: fixed; right: 20px; bottom: 20px; z-index: 1001; display: flex; gap: 14px; align-items: center; max-width: calc(100% - 40px); padding: 13px 17px; border-radius: 12px; background: #dc2626; color: #fff; }
+.offre-erreur button { border: 0; background: none; color: inherit; font-size: 20px; cursor: pointer; }
+.offre-voile { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 20px; background: rgba(26, 22, 70, .55); }
+.offre-modale { width: 100%; max-width: 410px; padding: 26px; border-radius: 18px; background: #fff; }
+.offre-modale p { margin: 12px 0 24px; color: var(--gris); line-height: 1.6; }
+.offre-modale .offre-actions { justify-content: flex-end; }
+.offre-modale .btn-danger { background: #dc2626; border-color: #dc2626; color: #fff; }
+.offre-modale .btn-danger:hover { background: #b91c1c; }
+
+@container (max-width: 720px) { .offre-fiche { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (max-width: 420px) { .offre-fiche { grid-template-columns: 1fr; } }

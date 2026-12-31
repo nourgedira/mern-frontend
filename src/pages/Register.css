@@ -1,0 +1,64 @@
+.register-page { --p: #2f7ad1; --p2: #1a4f96; --pale: #eaf2fe; --bord: #dbe6f5; --texte: #172b4d; --gris: #64748b;
+  min-height: 100vh; display: grid; place-items: center; padding: 28px 16px; background: #f0f4fd; color: var(--texte); }
+.register-page *, .register-page *::before, .register-page *::after { box-sizing: border-box; }
+.register-circle, .register-heading-icon { display: none; }
+
+/* Carte en deux panneaux */
+.register-container { display: grid; grid-template-columns: 42% 58%; grid-template-rows: auto 1fr auto; align-content: start;
+  width: 100%; max-width: 920px; overflow: hidden; border-radius: 24px;
+  background: linear-gradient(90deg, var(--p) 42%, #fff 42%); box-shadow: 0 18px 45px rgba(47, 122, 209, .18); }
+
+/* Panneau violet */
+.register-logo, .register-heading, .register-bottom { grid-column: 1; padding: 0 34px; color: #fff; }
+.register-logo { grid-row: 1; display: flex; align-items: center; gap: 12px; padding-top: 34px; font-size: 21px; font-weight: 800; }
+.register-logo-icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: #fff; color: var(--p); }
+.register-heading { grid-row: 2; align-self: center; }
+.register-heading h1 { margin: 0 0 12px; font-size: 31px; line-height: 1.25; }
+.register-heading p { margin: 0; line-height: 1.7; opacity: .9; }
+.register-bottom { grid-row: 3; padding-bottom: 26px; font-size: 12px; opacity: .8; }
+
+/* Formulaire */
+.register-error { grid-column: 2; grid-row: 1; align-self: end; margin: 24px 36px 0; padding: 11px 14px; border: 1px solid #fecaca; border-radius: 12px; background: #fef2f2; color: #b91c1c; font-size: 14px; }
+.register-container form { grid-column: 2; grid-row: 2; min-width: 0; padding: 4px 36px 0; }
+.register-field { margin-bottom: 17px; }
+.register-field > label { display: block; margin-bottom: 7px; font-size: 13px; font-weight: 700; }
+.register-input { display: flex; align-items: center; gap: 10px; padding: 0 14px; border: 1.5px solid var(--bord); border-radius: 12px; color: var(--p); }
+.register-input:focus-within { border-color: var(--p); box-shadow: 0 0 0 4px var(--pale); }
+.register-input > svg { flex-shrink: 0; }
+.register-input input { flex: 1; min-width: 0; height: 46px; border: 0; outline: 0; background: transparent; color: var(--texte); font: inherit; }
+.password-toggle { display: flex; padding: 4px; border: 0; background: none; color: var(--gris); cursor: pointer; }
+
+.role-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.role-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 15px 10px; border: 1.5px solid var(--bord); border-radius: 14px; background: #fff; color: var(--gris); font: inherit; cursor: pointer; }
+.role-card strong { color: var(--texte); }
+.role-card small { font-size: 12px; }
+.role-card:hover { border-color: var(--p); }
+.role-card.selected { border-color: var(--p); background: var(--pale); color: var(--p); }
+.role-check { position: absolute; top: 9px; right: 9px; }
+
+.register-submit { display: flex; justify-content: center; align-items: center; gap: 8px; width: 100%; height: 49px; border: 0; border-radius: 12px; background: var(--p); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.register-submit:hover { background: var(--p2); }
+.register-submit:disabled { opacity: .65; cursor: wait; }
+.register-login { grid-column: 2; grid-row: 3; padding: 18px 36px 28px; text-align: center; font-size: 14px; color: var(--gris); }
+.register-login a { color: var(--p); font-weight: 700; text-decoration: none; }
+.register-page button:focus-visible, .register-page a:focus-visible { outline: 3px solid #438fe4; outline-offset: 2px; }
+
+@media (max-width: 720px) {
+  .register-container { display: block; max-width: 460px; background: #fff; }
+  .register-logo { padding: 18px 22px; background: var(--p); }
+  .register-heading { padding: 0 22px 24px; background: var(--p); }
+  .register-heading h1 { font-size: 24px; }
+  .register-error { margin: 18px 22px 0; }
+  .register-container form { padding: 22px 22px 0; }
+  .register-login { padding: 18px 22px 8px; }
+  .register-bottom { padding: 0 22px 20px; color: var(--gris); text-align: center; }
+}
+
+/* Dégradés bleus comme la page de connexion */
+.register-container { background: linear-gradient(90deg, transparent 42%, #fff 42%), linear-gradient(150deg, #1a4f96, #2f7ad1 30%, #438fe4 60%); }
+.register-submit { background: linear-gradient(100deg, #1a4f96, #3782d6 55%, #438fe4); }
+.register-submit:hover { background: #1a4f96; }
+@media (max-width: 720px) {
+  .register-container { background: #fff; }
+  .register-logo, .register-heading { background: #2464b0; }
+}
