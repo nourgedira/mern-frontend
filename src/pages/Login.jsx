@@ -66,7 +66,6 @@ export default function Login() {
         })
       );
 
-      // Redirection vers la page Accueil pour tous les rôles
       navigate("/", { replace: true });
 
     } catch (err) {

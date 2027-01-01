@@ -32,8 +32,6 @@ export default function App() {
       {/* Pages avec MainLayout et Sidebar */}
       <Route element={<MainLayout />}>
 
-        {/* Accueil */}
-        <Route path="/" element={<Home />} />
 
         {/* Offres */}
         <Route path="/offers" element={<Offers />} />
