@@ -89,7 +89,45 @@ export default function Sidebar() {
         )}
 
         {/* NAVIGATION */}
-    
+        <nav className="side-menu">
+          <p className="side-title">MENU PRINCIPAL</p>
+
+          {user?.role === "recruiter" ? (
+            <>
+              {renderLink("/", Home, "Accueil")}
+              {renderLink("/offers", BriefcaseBusiness, "Offres")}
+              {renderLink("/applications", Users, "Candidatures reçues")}
+            </>
+          ) : (
+            <>
+              {renderLink("/", Home, "Accueil")}
+              {renderLink("/offers", BriefcaseBusiness, "Offres")}
+
+              {user?.role === "candidate" && (
+                <>
+                  <p className="side-title">ESPACE CANDIDAT</p>
+                  {renderLink("/my-applications", FileText, "Mes candidatures")}
+                </>
+              )}
+
+              {user?.role === "admin" && (
+                <>
+                  <p className="side-title">ADMINISTRATION</p>
+                  {renderLink("/dashboard", LayoutDashboard, "Dashboard")}
+                  {renderLink("/applications", Users, "Candidatures reçues")}
+                  {renderLink("/admin/users", Users, "Utilisateurs")}
+                </>
+              )}
+
+              {user && (
+                <>
+                  <p className="side-title">MON COMPTE</p>
+                  {renderLink("/profile", Settings, "Mon profil")}
+                </>
+              )}
+            </>
+          )}
+        </nav>
 
         {/* BAS DE SIDEBAR */}
         <div className="side-bottom">
