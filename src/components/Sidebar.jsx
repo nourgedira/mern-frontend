@@ -94,13 +94,11 @@ export default function Sidebar() {
 
           {user?.role === "recruiter" ? (
             <>
-              {renderLink("/", Home, "Accueil")}
               {renderLink("/offers", BriefcaseBusiness, "Offres")}
               {renderLink("/applications", Users, "Candidatures reçues")}
             </>
           ) : (
             <>
-              {renderLink("/", Home, "Accueil")}
               {renderLink("/offers", BriefcaseBusiness, "Offres")}
 
               {user?.role === "candidate" && (
