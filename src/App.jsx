@@ -5,7 +5,6 @@ import MainLayout from "./layouts/MainLayout";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 import ApplyOffer from "./pages/ApplyOffer";
-import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Offers from "./pages/Offers";
