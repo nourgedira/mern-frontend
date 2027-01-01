@@ -28,8 +28,7 @@ export default function ProtectedRoute({ children, roles }) {
     console.log("Rôle actuel :", user?.role);
     console.log("Rôles autorisés :", roles);
 
-    return <Navigate to="/" replace />;
-  }
+return <Navigate to="/offers" replace />;  }
 
   return children;
 }
